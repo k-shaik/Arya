@@ -1,10 +1,9 @@
-
 "use client";
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, ChevronRight } from "lucide-react";
+import { Menu, X, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 
@@ -14,6 +13,7 @@ const navLinks = [
   { name: "Pricing", href: "#pricing" },
   { name: "Portfolio", href: "#portfolio" },
   { name: "About", href: "#about" },
+  { name: "Testimonials", href: "#testimonials" },
   { name: "Contact", href: "#contact" },
 ];
 
@@ -32,49 +32,45 @@ export function Navbar() {
   return (
     <nav
       className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-300 px-6 py-4",
-        isScrolled ? "py-3" : "py-6"
+        "fixed top-0 left-0 right-0 z-50 transition-all duration-300 px-6",
+        isScrolled ? "py-4" : "py-8"
       )}
     >
-      <div
-        className={cn(
-          "max-w-7xl mx-auto flex items-center justify-between rounded-full px-6 transition-all duration-300",
-          isScrolled ? "glass py-2 shadow-2xl" : "bg-transparent py-0"
-        )}
-      >
-        <Link href="/" className="flex items-center gap-2 group">
+      <div className="max-w-7xl mx-auto flex items-center justify-between relative">
+        {/* Logo */}
+        <Link href="/" className="flex items-center gap-2 group z-10">
           <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center font-bold text-white group-hover:rotate-12 transition-transform">
             A
           </div>
-          <span className="font-headline text-xl font-bold tracking-tight text-white">
+          <span className="font-headline text-xl font-bold tracking-tight text-white uppercase">
             ARYA
           </span>
         </Link>
 
-        {/* Desktop Nav */}
-        <div className="hidden md:flex items-center gap-8">
+        {/* Desktop Nav - Centered */}
+        <div className="hidden md:flex items-center gap-8 absolute left-1/2 -translate-x-1/2 bg-white/5 backdrop-blur-md px-8 py-2.5 rounded-full border border-white/10 shadow-xl">
           {navLinks.map((link) => (
             <Link
               key={link.name}
               href={link.href}
-              className="text-sm font-medium text-muted-foreground hover:text-white transition-colors relative group"
+              className="text-[13px] font-medium text-muted-foreground hover:text-white transition-colors relative"
             >
               {link.name}
-              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full" />
             </Link>
           ))}
         </div>
 
-        <div className="hidden md:block">
-          <Button size="sm" className="rounded-full px-6 font-medium group">
+        {/* Action Button */}
+        <div className="hidden md:block z-10">
+          <Button size="sm" className="rounded-full px-6 font-semibold btn-gradient border-none group">
             Book a Call
-            <ChevronRight className="ml-1 w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            <ArrowRight className="ml-1 w-4 h-4 group-hover:translate-x-1 transition-transform" />
           </Button>
         </div>
 
         {/* Mobile Toggle */}
         <button
-          className="md:hidden text-white"
+          className="md:hidden text-white z-10"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
         >
           {mobileMenuOpen ? <X /> : <Menu />}
@@ -88,19 +84,19 @@ export function Navbar() {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="absolute top-full left-6 right-6 mt-2 glass rounded-2xl p-6 flex flex-col gap-4 md:hidden"
+            className="absolute top-full left-6 right-6 mt-4 glass rounded-3xl p-8 flex flex-col gap-6 md:hidden shadow-2xl"
           >
             {navLinks.map((link) => (
               <Link
                 key={link.name}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="text-lg font-medium text-muted-foreground hover:text-white py-2 border-b border-border/50"
+                className="text-lg font-medium text-muted-foreground hover:text-white"
               >
                 {link.name}
               </Link>
             ))}
-            <Button className="w-full mt-4 rounded-full">Book a Call</Button>
+            <Button className="w-full h-12 rounded-full btn-gradient border-none text-lg">Book a Call</Button>
           </motion.div>
         )}
       </AnimatePresence>
