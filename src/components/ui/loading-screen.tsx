@@ -12,12 +12,14 @@ export function LoadingScreen() {
       setProgress((prev) => {
         if (prev >= 100) {
           clearInterval(interval);
-          setTimeout(() => setLoading(false), 500);
+          setTimeout(() => setLoading(false), 800);
           return 100;
         }
-        return prev + Math.random() * 15;
+        // Smoothly increment progress
+        const increment = Math.random() * 10;
+        return Math.min(prev + increment, 100);
       });
-    }, 100);
+    }, 150);
 
     return () => clearInterval(interval);
   }, []);
@@ -29,52 +31,56 @@ export function LoadingScreen() {
           key="loader"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, transition: { duration: 0.8, ease: "easeInOut" } }}
-          className="fixed inset-0 z-[100] bg-background flex flex-col items-center justify-center"
+          className="fixed inset-0 z-[100] bg-background bg-grid flex flex-col items-center justify-center"
         >
           <motion.div
-            initial={{ scale: 0.8, opacity: 0 }}
+            initial={{ scale: 0.9, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ duration: 0.5 }}
-            className="flex flex-col items-center gap-8"
+            className="flex flex-col items-center gap-6 w-full max-w-[280px]"
           >
-            <div className="relative">
-              <motion.div
-                animate={{ 
-                  rotate: [0, 360],
-                  borderRadius: ["20%", "50%", "20%"]
-                }}
-                transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
-                className="w-24 h-24 border-4 border-primary/20 absolute -inset-2"
-              />
-              <div className="w-20 h-20 bg-primary rounded-2xl flex items-center justify-center shadow-2xl shadow-primary/40 p-4">
-                <svg 
-                  viewBox="0 0 24 24" 
-                  fill="none" 
-                  className="w-full h-full text-white" 
-                  stroke="currentColor" 
-                  strokeWidth="2.5" 
-                  strokeLinecap="round" 
-                  strokeLinejoin="round"
-                >
-                  <path d="M4.5 16.5L12 3L19.5 16.5" />
-                  <path d="M7.5 12H16.5" />
-                  <path d="M2 21H22" />
-                </svg>
-              </div>
+            {/* Logo Box */}
+            <div className="w-16 h-16 bg-white/5 border border-white/10 rounded-2xl flex items-center justify-center shadow-2xl backdrop-blur-sm mb-2">
+              <svg 
+                viewBox="0 0 24 24" 
+                fill="none" 
+                className="w-8 h-8 text-primary" 
+                stroke="currentColor" 
+                strokeWidth="2.5" 
+                strokeLinecap="round" 
+                strokeLinejoin="round"
+              >
+                <path d="M4.5 16.5L12 3L19.5 16.5" />
+                <path d="M7.5 12H16.5" />
+                <path d="M2 21H22" />
+              </svg>
             </div>
             
-            <div className="flex flex-col items-center gap-2">
-              <span className="font-headline text-2xl font-bold tracking-widest">ARYA</span>
-              <div className="w-48 h-1 bg-muted rounded-full overflow-hidden">
+            {/* Brand and Status */}
+            <div className="flex flex-col items-center gap-1">
+              <span className="font-headline text-2xl font-bold tracking-[0.1em] text-white">ARYA</span>
+              <span className="text-[10px] uppercase tracking-[0.4em] text-muted-foreground font-medium">
+                Loading Experience
+              </span>
+            </div>
+
+            {/* Progress Bar Container */}
+            <div className="w-full space-y-4 mt-4">
+              <div className="w-full h-[2px] bg-white/5 rounded-full overflow-hidden">
                 <motion.div
-                  className="h-full bg-primary shadow-[0_0_10px_rgba(59,130,246,0.8)]"
+                  className="h-full bg-primary"
                   initial={{ width: 0 }}
                   animate={{ width: `${progress}%` }}
+                  transition={{ ease: "easeOut" }}
                 />
               </div>
-              <span className="text-xs text-muted-foreground font-mono tabular-nums">
-                {Math.round(progress)}%
-              </span>
+              
+              {/* Percentage Indicator */}
+              <div className="flex justify-center">
+                <span className="text-[10px] text-muted-foreground font-mono tabular-nums opacity-60">
+                  {Math.round(progress)}%
+                </span>
+              </div>
             </div>
           </motion.div>
         </motion.div>
