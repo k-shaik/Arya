@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useEffect, useState } from "react";
@@ -47,8 +46,20 @@ export function LoadingScreen() {
                 transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
                 className="w-24 h-24 border-4 border-primary/20 absolute -inset-2"
               />
-              <div className="w-20 h-20 bg-primary rounded-2xl flex items-center justify-center text-4xl font-headline font-bold text-white shadow-2xl shadow-primary/40">
-                A
+              <div className="w-20 h-20 bg-primary rounded-2xl flex items-center justify-center shadow-2xl shadow-primary/40 p-4">
+                <svg 
+                  viewBox="0 0 24 24" 
+                  fill="none" 
+                  className="w-full h-full text-white" 
+                  stroke="currentColor" 
+                  strokeWidth="2.5" 
+                  strokeLinecap="round" 
+                  strokeLinejoin="round"
+                >
+                  <path d="M4.5 16.5L12 3L19.5 16.5" />
+                  <path d="M7.5 12H16.5" />
+                  <path d="M2 21H22" />
+                </svg>
               </div>
             </div>
             

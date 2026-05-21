@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, useEffect } from "react";
@@ -41,8 +40,20 @@ export function Navbar() {
       <div className="max-w-7xl mx-auto flex items-center justify-between relative">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2 group z-10">
-          <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center font-bold text-white group-hover:rotate-12 transition-transform">
-            A
+          <div className="w-9 h-9 bg-primary rounded-xl flex items-center justify-center group-hover:rotate-12 transition-transform shadow-lg shadow-primary/20">
+            <svg 
+              viewBox="0 0 24 24" 
+              fill="none" 
+              className="w-5 h-5 text-white" 
+              stroke="currentColor" 
+              strokeWidth="2.5" 
+              strokeLinecap="round" 
+              strokeLinejoin="round"
+            >
+              <path d="M4.5 16.5L12 3L19.5 16.5" />
+              <path d="M7.5 12H16.5" />
+              <path d="M2 21H22" />
+            </svg>
           </div>
           <span className="font-headline text-xl font-bold tracking-tight text-white uppercase">
             ARYA

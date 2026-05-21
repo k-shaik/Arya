@@ -1,4 +1,3 @@
-
 "use client";
 
 import React from "react";
@@ -13,7 +12,21 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-20">
           <div className="space-y-6">
             <Link href="/" className="flex items-center gap-2">
-              <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center font-bold text-white">A</div>
+              <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+                <svg 
+                  viewBox="0 0 24 24" 
+                  fill="none" 
+                  className="w-4 h-4 text-white" 
+                  stroke="currentColor" 
+                  strokeWidth="2.5" 
+                  strokeLinecap="round" 
+                  strokeLinejoin="round"
+                >
+                  <path d="M4.5 16.5L12 3L19.5 16.5" />
+                  <path d="M7.5 12H16.5" />
+                  <path d="M2 21H22" />
+                </svg>
+              </div>
               <span className="font-headline text-xl font-bold tracking-tight text-white">ARYA</span>
             </Link>
             <p className="text-muted-foreground text-sm leading-relaxed max-w-xs">
