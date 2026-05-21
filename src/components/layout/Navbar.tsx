@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useEffect } from "react";
@@ -6,6 +7,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { BookingModal } from "@/components/modals/BookingModal";
 
 const navLinks = [
   { name: "Home", href: "#home" },
@@ -62,10 +64,12 @@ export function Navbar() {
 
         {/* Action Button */}
         <div className="hidden md:block z-10">
-          <Button size="sm" className="rounded-full px-6 font-semibold btn-gradient border-none group">
-            Book a Call
-            <ArrowRight className="ml-1 w-4 h-4 group-hover:translate-x-1 transition-transform" />
-          </Button>
+          <BookingModal>
+            <Button size="sm" className="rounded-full px-6 font-semibold btn-gradient border-none group">
+              Book a Call
+              <ArrowRight className="ml-1 w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            </Button>
+          </BookingModal>
         </div>
 
         {/* Mobile Toggle */}
@@ -96,7 +100,9 @@ export function Navbar() {
                 {link.name}
               </Link>
             ))}
-            <Button className="w-full h-12 rounded-full btn-gradient border-none text-lg">Book a Call</Button>
+            <BookingModal>
+              <Button className="w-full h-12 rounded-full btn-gradient border-none text-lg">Book a Call</Button>
+            </BookingModal>
           </motion.div>
         )}
       </AnimatePresence>

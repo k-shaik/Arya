@@ -1,9 +1,11 @@
+
 "use client";
 
 import React from "react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Sparkles } from "lucide-react";
+import { BookingModal } from "@/components/modals/BookingModal";
 
 export function Hero() {
   return (
@@ -56,10 +58,12 @@ export function Hero() {
           transition={{ duration: 0.6, delay: 0.3 }}
           className="flex flex-col sm:flex-row gap-5 items-center mb-24"
         >
-          <Button size="lg" className="rounded-full px-10 h-14 text-lg font-bold btn-gradient border-none shadow-2xl shadow-primary/20 group">
-            Get Free Consultation
-            <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
-          </Button>
+          <BookingModal>
+            <Button size="lg" className="rounded-full px-10 h-14 text-lg font-bold btn-gradient border-none shadow-2xl shadow-primary/20 group">
+              Get Free Consultation
+              <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+            </Button>
+          </BookingModal>
           <Button size="lg" variant="outline" className="rounded-full px-10 h-14 text-lg font-bold glass border-white/10 hover:bg-white/10 text-white">
             View Services
           </Button>
